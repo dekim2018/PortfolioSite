@@ -7,7 +7,7 @@ defineProps<{ items: string[] }>()
     <li
       v-for="item in items"
       :key="item"
-      class="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+      class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent"
     >
       {{ item }}
     </li>
