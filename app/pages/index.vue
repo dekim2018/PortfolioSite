@@ -82,19 +82,27 @@ const period = 'pt-0.5 text-sm text-mute'
 
     <section :class="section">
       <SectionTitle eyebrow="Projects" title="프로젝트" />
-      <ol class="space-y-8">
-        <li v-for="p in projects" :key="p.path" :class="row">
-          <p :class="period">{{ p.period }}</p>
-          <div>
-            <h3 class="text-lg font-semibold">
-              <NuxtLink :to="p.path" class="transition-colors hover:text-accent">{{ p.title }}</NuxtLink>
-            </h3>
-            <p class="text-sm text-mute">{{ p.role }}</p>
-            <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed marker:text-accent">
-              <li v-for="h in p.highlights" :key="h">{{ h }}</li>
-            </ul>
-            <div class="mt-3"><TagList :items="p.stack" /></div>
-          </div>
+      <ol class="space-y-4">
+        <li v-for="p in projects" :key="p.path">
+          <!-- 항목 전체를 누르면 프로젝트 상세 페이지로 이동한다 -->
+          <NuxtLink
+            :to="p.path"
+            :class="row"
+            class="group -mx-4 rounded-card px-4 py-4 transition-colors hover:bg-canvas-soft focus-visible:bg-canvas-soft focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <p :class="period">{{ p.period }}</p>
+            <div>
+              <h3 class="text-lg font-semibold transition-colors group-hover:text-accent">
+                {{ p.title }}
+                <span class="no-print ml-1 inline-block text-accent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true">→</span>
+              </h3>
+              <p class="text-sm text-mute">{{ p.role }}</p>
+              <ul class="mt-2 list-disc space-y-1 pl-5 leading-relaxed text-body marker:text-accent">
+                <li v-for="h in p.highlights" :key="h">{{ h }}</li>
+              </ul>
+              <div class="mt-3"><TagList :items="p.stack" /></div>
+            </div>
+          </NuxtLink>
         </li>
       </ol>
     </section>
