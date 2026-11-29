@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-accent: #2563eb;
+  --color-accent-soft: #dbeafe;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white text-zinc-800 antialiased dark:bg-zinc-950 dark:text-zinc-200;
+    word-break: keep-all;
+  }
+}
+
+/* 마크다운 표가 모바일에서 화면을 넘지 않도록 가로 스크롤을 준다 */
+.prose table {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.prose pre {
+  overflow-x: auto;
+}
+
+/* Nuxt Content가 제목에 넣는 앵커 링크는 일반 제목처럼 보이게 한다 */
+.prose :where(h1, h2, h3, h4) a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+.prose :where(h1, h2, h3, h4) a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+}
+
+/* typography 플러그인이 붙이는 따옴표와 백틱을 없앤다 */
+.prose blockquote p::before,
+.prose blockquote p::after,
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+.prose blockquote {
+  font-style: normal;
+}
