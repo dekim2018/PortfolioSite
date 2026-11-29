@@ -1,5 +1,5 @@
-// 첫 화면과 /resume 페이지가 함께 읽는 프로필 데이터.
-// 이 파일만 고치면 두 화면이 같이 바뀐다.
+// 사이드바와 첫 화면(이력서)이 함께 읽는 프로필 데이터.
+// 이 파일만 고치면 두 곳이 같이 바뀐다.
 
 export interface CareerItem {
   period: string
@@ -22,6 +22,10 @@ export interface ContactLink {
 export const profile = {
   name: '김다은',
   role: '백엔드 개발자',
+  // 사이드바 이름 아래에 작은 글씨로 들어가는 영문 직함
+  roleEn: 'backend developer',
+  // 사이드바 상단에 보이는 이메일. 공개 저장소이므로 공개해도 되는 주소를 적는다
+  email: 'you@example.com',
   headline: '문제를 숫자로 정의하고, 선택지를 비교해 근거 있게 해결합니다.',
   intro: [
     '소개 문장 1. 어떤 개발자인지 한두 문장으로 적습니다.',
